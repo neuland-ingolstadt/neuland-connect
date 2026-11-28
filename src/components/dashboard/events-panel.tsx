@@ -103,7 +103,7 @@ function EventsStatusPanel({
     <div className="flex flex-col items-center gap-3 border border-terminal-window-border/70 bg-terminal-bg/40 px-4 py-8 text-center">
       <span className="text-terminal-text/30">{icon}</span>
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-terminal-text/45">
-        <span className="text-terminal-green/75">//</span> {code}
+        <span className="text-terminal-green/75">{'//'}</span> {code}
       </p>
       <p className="max-w-xs text-sm text-terminal-text/65">{message}</p>
       {action}

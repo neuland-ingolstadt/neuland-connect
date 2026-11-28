@@ -1,9 +1,9 @@
 function base64UrlEncode(bytes: Uint8Array): string {
   return Buffer.from(bytes)
     .toString('base64')
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_')
-    .replace(/=+$/, '')
+    .replaceAll('+', '-')
+    .replaceAll('/', '_')
+    .replaceAll('=', '')
 }
 
 export function generateRandomString(length = 32): string {

@@ -15,7 +15,7 @@ function decodeXmlEntities(value: string): string {
 
 function stripHtml(value: string): string {
   return value
-    .replace(/<[^>]+>/g, ' ')
+    .replace(/<[^>]{1,2000}>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
 }
@@ -47,7 +47,9 @@ function extractSummary(description: string | null): string | null {
   }
 
   // Website RSS: frontmatter blurb, then <br /><br />, then body preview
-  const blurb = description.split(/<br\s*\/?\s*>/i)[0] ?? description
+  const brMatch = /<br\b/i.exec(description)
+  const blurb =
+    brMatch?.index != null ? description.slice(0, brMatch.index) : description
   const text = stripHtml(blurb)
   if (!text) {
     return null
