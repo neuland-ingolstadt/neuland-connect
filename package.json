@@ -35,7 +35,7 @@
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-router-devtools": "1.167.5",
     "@tanstack/react-start": "1.170.1",
-    "cborg": "7.0.0",
+    "cborg": "7.0.1",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "croner": "11.1.0",
