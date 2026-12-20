@@ -100,10 +100,10 @@
   --terminal-onAccent: #000000;
   --terminal-cta: #23ff88;
   --terminal-cta-fg: #000000;
-  --terminal-outline-border: #23ff88;
-  --terminal-outline-fg: #23ff88;
-  --terminal-outline-hover-bg: #23ff88;
-  --terminal-outline-hover-fg: #000000;
+  --terminal-outline-border: rgba(35, 255, 136, 0.22);
+  --terminal-outline-fg: #ffffff;
+  --terminal-outline-hover-bg: rgba(35, 255, 136, 0.08);
+  --terminal-outline-hover-fg: #ffffff;
   --brand-glow: 0 0 18px 3px rgba(0, 255, 117, 0.5);
   --panel-hover-border: rgba(35, 255, 136, 0.26);
   --panel-inner-glow: linear-gradient(
@@ -666,6 +666,18 @@ a.header-icon-btn:hover {
 }
 
 /* Login CTA: flush pixel grid fills the button on load */
+.login-cta {
+  border-color: var(--terminal-cta);
+  color: var(--terminal-cta);
+}
+
+.login-cta:hover,
+.login-cta:focus-visible {
+  border-color: var(--terminal-cta);
+  background: var(--terminal-cta);
+  color: var(--terminal-cta-fg);
+}
+
 .login-cta-grid {
   position: absolute;
   inset: 0;
