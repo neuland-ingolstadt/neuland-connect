@@ -23,7 +23,10 @@ export function LanguageToggle({
       onClick={toggleLocale}
       aria-label={`${t('header.language')}: ${t(`header.language.${next}`)}`}
       title={t(`header.language.${next}`)}
-      className={cn('font-mono text-[11px] tracking-wide', className)}
+      className={cn(
+        'header-icon-btn font-mono text-[11px] tracking-wide',
+        className,
+      )}
     >
       {next.toUpperCase()}
     </Button>

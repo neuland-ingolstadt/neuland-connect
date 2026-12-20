@@ -35,9 +35,7 @@ function FaqPage() {
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-terminal-text/50">
             {t('faq.pageEyebrow')}
           </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
-            {t('faq.pageTitle')}
-          </h1>
+          <h1 className="page-title mt-2">{t('faq.pageTitle')}</h1>
         </header>
 
         <TerminalPanel title={t('faq.panel')}>

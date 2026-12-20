@@ -9,7 +9,7 @@ export function NeulandLogo(props: SVGProps<SVGSVGElement>) {
       aria-label="Neuland Ingolstadt e.V. Logo"
       xmlns="http://www.w3.org/2000/svg"
       {...props}
-      className={cn('text-foreground', props.className)}
+      className={cn('text-terminal-text', props.className)}
     >
       <path
         fill="currentColor"

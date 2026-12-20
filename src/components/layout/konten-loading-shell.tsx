@@ -28,9 +28,7 @@ export function KontenLoadingShell() {
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-terminal-text/50">
             {t('konten.eyebrow')}
           </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
-            {t('konten.title')}
-          </h1>
+          <h1 className="page-title mt-2">{t('konten.title')}</h1>
         </header>
 
         <div className="min-w-0 space-y-5">

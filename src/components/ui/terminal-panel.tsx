@@ -36,7 +36,6 @@ export function TerminalPanel({
       id={id}
       className={cn(
         'group relative min-w-0 max-w-full overflow-hidden border border-terminal-window-border bg-terminal-window',
-        'shadow-[0_1px_0_var(--terminal-window-border),0_16px_36px_-28px_color-mix(in_oklab,var(--terminal-text)_25%,transparent)]',
         className,
       )}
     >
@@ -45,7 +44,7 @@ export function TerminalPanel({
       {title ? (
         <div className="relative z-10 border-b border-terminal-window-border/50 px-4 py-3 sm:px-5">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-sm font-semibold tracking-tight text-terminal-text">
+            <p className="font-mono text-sm font-bold tracking-tight text-terminal-text">
               {title}
             </p>
             {titleAside}

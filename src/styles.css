@@ -20,8 +20,12 @@
   --color-terminal-bg: var(--terminal-bg);
   --color-terminal-text: var(--terminal-text);
   --color-terminal-green: var(--terminal-green);
+  --color-terminal-cyan: var(--terminal-cyan);
+  --color-terminal-ink: var(--terminal-ink);
   --color-terminal-highlight: var(--terminal-highlight);
   --color-terminal-lightGreen: var(--terminal-lightGreen);
+  --color-terminal-cta: var(--terminal-cta);
+  --color-terminal-cta-fg: var(--terminal-cta-fg);
   --color-terminal-window: var(--terminal-window);
   --color-terminal-window-border: var(--terminal-window-border);
   --color-terminal-window-title: var(--terminal-window-title);
@@ -63,39 +67,48 @@
 :root {
   color-scheme: dark;
 
-  --background: 150 9% 4%;
-  --foreground: 150 25% 95%;
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
   --muted: 150 9% 12%;
   --muted-foreground: 150 9% 70%;
   --border: 150 7% 20%;
   --input: 150 7% 20%;
-  --ring: 149 42% 46%;
-  --primary: 149 42% 46%;
-  --primary-foreground: 160 30% 12%;
+  --ring: 149 100% 57%;
+  --primary: 149 100% 57%;
+  --primary-foreground: 0 0% 0%;
   --secondary: 150 9% 22%;
   --secondary-foreground: 160 20% 94%;
-  --accent: 149 48% 48%;
-  --accent-foreground: 160 28% 14%;
+  --accent: 149 100% 57%;
+  --accent-foreground: 0 0% 0%;
   --destructive: 0 70% 45%;
   --destructive-foreground: 0 0% 98%;
   --radius: 0;
 
-  --terminal-bg: #050505;
-  --terminal-text: #f6fff8;
-  --terminal-green: oklch(0.74 0.17 142.83);
-  --terminal-highlight: oklch(0.78 0.15 142.83);
-  --terminal-lightGreen: oklch(0.7 0.14 142.83);
+  --terminal-bg: #000000;
+  --terminal-text: #ffffff;
+  --terminal-cyan: #23ff88;
+  --terminal-ink: #23ff88;
+  --terminal-green: #23ff88;
+  --terminal-highlight: #23ff88;
+  --terminal-lightGreen: #23ff88;
   --terminal-mutedGreen: #0a4f2b;
-  --terminal-window: #060807;
-  --terminal-window-border: rgba(246, 255, 248, 0.1);
-  --terminal-window-title: #414141;
-  --terminal-card: #080a09;
-  --terminal-nav: #050605;
-  --terminal-onAccent: #001f12;
+  --terminal-window: #000000;
+  --terminal-window-border: rgba(255, 255, 255, 0.28);
+  --terminal-window-title: rgba(255, 255, 255, 0.08);
+  --terminal-card: rgba(35, 255, 136, 0.04);
+  --terminal-nav: #000000;
+  --terminal-onAccent: #000000;
+  --terminal-cta: #23ff88;
+  --terminal-cta-fg: #000000;
+  --terminal-outline-border: #23ff88;
+  --terminal-outline-fg: #23ff88;
+  --terminal-outline-hover-bg: #23ff88;
+  --terminal-outline-hover-fg: #000000;
+  --brand-glow: 0 0 18px 3px rgba(0, 255, 117, 0.5);
 
-  --ambient-background: #050505;
-  --ambient-grid-line: rgba(255, 255, 255, 0.035);
-  --ambient-glow: rgba(35, 255, 136, 0.035);
+  --ambient-background: #000000;
+  --ambient-grid-line: rgba(255, 255, 255, 0.045);
+  --ambient-glow: rgba(35, 255, 136, 0.08);
 
   --honor-badge-text: #fef3c7;
   --honor-badge-border: rgba(251, 191, 36, 0.5);
@@ -142,20 +155,29 @@
 
     --terminal-bg: #f5f8f5;
     --terminal-text: #0b1d14;
-    --terminal-green: oklch(0.72 0.24 142.83);
-    --terminal-highlight: oklch(0.64 0.2 142.83);
-    --terminal-lightGreen: #0d8f5c;
+    --terminal-cyan: #23ff88;
+    --terminal-ink: #000000;
+    --terminal-green: #0d8f5c;
+    --terminal-highlight: #0a7a4e;
+    --terminal-lightGreen: #000000;
     --terminal-mutedGreen: #1a6b40;
-    --terminal-window: #fafcfa;
-    --terminal-window-border: rgba(11, 29, 20, 0.12);
+    --terminal-window: #ffffff;
+    --terminal-window-border: #c7d3c8;
     --terminal-window-title: #e3ede6;
-    --terminal-card: #f3f7f4;
-    --terminal-nav: rgba(255, 255, 255, 0.9);
-    --terminal-onAccent: #042011;
+    --terminal-card: #eff4ef;
+    --terminal-nav: #f5f8f5;
+    --terminal-onAccent: #000000;
+    --terminal-cta: #000000;
+    --terminal-cta-fg: #ffffff;
+    --terminal-outline-border: #000000;
+    --terminal-outline-fg: #000000;
+    --terminal-outline-hover-bg: #000000;
+    --terminal-outline-hover-fg: #ffffff;
+    --brand-glow: 0 0 0 0 transparent;
 
     --ambient-background: #f5f8f5;
     --ambient-grid-line: rgba(13, 50, 36, 0.045);
-    --ambient-glow: rgba(25, 141, 94, 0.035);
+    --ambient-glow: rgba(35, 255, 136, 0.12);
 
     --honor-badge-text: #78350f;
     --honor-badge-border: rgba(180, 83, 9, 0.55);
@@ -198,20 +220,29 @@
 
   --terminal-bg: #f5f8f5;
   --terminal-text: #0b1d14;
-  --terminal-green: oklch(0.72 0.24 142.83);
-  --terminal-highlight: oklch(0.64 0.2 142.83);
-  --terminal-lightGreen: #0d8f5c;
+  --terminal-cyan: #23ff88;
+  --terminal-ink: #000000;
+  --terminal-green: #0d8f5c;
+  --terminal-highlight: #0a7a4e;
+  --terminal-lightGreen: #000000;
   --terminal-mutedGreen: #1a6b40;
-  --terminal-window: #fafcfa;
-  --terminal-window-border: rgba(11, 29, 20, 0.12);
+  --terminal-window: #ffffff;
+  --terminal-window-border: #c7d3c8;
   --terminal-window-title: #e3ede6;
-  --terminal-card: #f3f7f4;
-  --terminal-nav: rgba(255, 255, 255, 0.9);
-  --terminal-onAccent: #042011;
+  --terminal-card: #eff4ef;
+  --terminal-nav: #f5f8f5;
+  --terminal-onAccent: #000000;
+  --terminal-cta: #000000;
+  --terminal-cta-fg: #ffffff;
+  --terminal-outline-border: #000000;
+  --terminal-outline-fg: #000000;
+  --terminal-outline-hover-bg: #000000;
+  --terminal-outline-hover-fg: #ffffff;
+  --brand-glow: 0 0 0 0 transparent;
 
   --ambient-background: #f5f8f5;
   --ambient-grid-line: rgba(13, 50, 36, 0.045);
-  --ambient-glow: rgba(25, 141, 94, 0.035);
+  --ambient-glow: rgba(35, 255, 136, 0.12);
 
   --honor-badge-text: #78350f;
   --honor-badge-border: rgba(180, 83, 9, 0.55);
@@ -268,20 +299,19 @@ h2,
 h3,
 h4 {
   color: var(--terminal-text);
-  font-family: var(--font-sans);
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 /* Opt-in für echte Terminal-Überschriften (z. B. Boot-Screen, Events-Log). */
 .font-terminal-heading {
-  color: var(--terminal-lightGreen);
+  color: var(--terminal-ink);
   font-family: var(--font-mono);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 
-/* Ruhige Seiten-Header im HR-Stil: Eyebrow dezent in Mono, Titel in Sans. */
 .eyebrow {
   margin: 0;
   font-family: var(--font-mono);
@@ -294,11 +324,33 @@ h4 {
 
 .page-title {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-family: var(--font-mono);
+  font-size: clamp(1.7rem, 3.2vw, 2.35rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.glow-cta {
+  box-shadow: var(--brand-glow);
+}
+
+button.header-icon-btn,
+a.header-icon-btn {
+  border-color: color-mix(
+    in oklab,
+    var(--terminal-window-border) 80%,
+    transparent
+  );
+  background: color-mix(in oklab, var(--terminal-bg) 40%, transparent);
+  color: var(--terminal-text);
+}
+
+button.header-icon-btn:hover,
+a.header-icon-btn:hover {
+  border-color: var(--terminal-window-border);
+  background: var(--terminal-card);
+  color: var(--terminal-ink);
 }
 
 .page-lead {
@@ -552,6 +604,72 @@ h4 {
     width: 100%;
     transform: none;
     opacity: 0.55;
+  }
+}
+
+/* Login CTA: flush pixel grid fills the button on load */
+.login-cta-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--login-cta-cols, 48), 1fr);
+  grid-template-rows: repeat(var(--login-cta-rows, 8), 1fr);
+  gap: 0;
+  pointer-events: none;
+}
+
+.login-cta-cell {
+  min-width: 0;
+  min-height: 0;
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: box-shadow 0.2s ease;
+}
+
+.login-cta--ready:hover .login-cta-cell,
+.login-cta--ready:focus-visible .login-cta-cell {
+  box-shadow: inset 0 0 0 1px
+    color-mix(in oklab, var(--terminal-green) 28%, transparent);
+}
+
+.login-cta--working {
+  border-color: color-mix(in oklab, var(--terminal-green) 65%, transparent);
+  box-shadow: 0 0 14px
+    color-mix(in oklab, var(--terminal-green) 14%, transparent);
+}
+
+.login-cta--working .login-cta-cell {
+  box-shadow: none;
+  opacity: 0;
+  animation: login-cta-cell-on 0.14s ease forwards;
+  animation-delay: calc(var(--login-cta-col, 0) * 8ms);
+}
+
+@keyframes login-cta-cell-on {
+  from {
+    opacity: 0;
+    background-color: color-mix(
+      in oklab,
+      var(--terminal-highlight) 75%,
+      white 25%
+    );
+  }
+  to {
+    opacity: 1;
+    background-color: var(--terminal-green);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-cta-cell {
+    transition: none;
+  }
+
+  .login-cta--working .login-cta-cell {
+    animation: none;
+    opacity: 1;
+    background-color: var(--terminal-green);
   }
 }
 

@@ -12,6 +12,7 @@ export function ThemeToggle() {
       type="button"
       variant="outline"
       size="icon-sm"
+      className="header-icon-btn"
       data-theme-toggle
       data-theme-mode="system"
       aria-label="System-Design"

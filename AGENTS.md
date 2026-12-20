@@ -6,7 +6,7 @@ Internal member portal for **Neuland Ingolstadt**. Read this before making archi
 
 - **Users:** Vereinsmitglieder (members only - non-members cannot log in via Authentik)
 - **Language:** UI copy is **German** (informal „du“, professional tone - avoid slang like „Drin“)
-- **Branding:** Terminal-inspired Neuland CI (dark/light theme, `TerminalPanel`, corner accents, IBM Plex Sans / IBM Plex Mono SemiBold)
+- **Branding:** Neuland CI aligned with the public website (black/neon `#23FF88`, IBM Plex Mono headings and buttons, `TerminalPanel`, dark/light theme)
 - **Live URLs:** `connect.neuland.ing` (prod), `http://localhost:3000` (dev)
 
 ## Non-negotiable architecture
@@ -160,7 +160,7 @@ Keep `GITHUB_CLIENT_ID/SECRET` for member OAuth linking. Never persist GitHub Ap
 ## UI conventions
 
 - **Layout width:** `max-w-6xl` for main content and header
-- **Navbar:** `bg-terminal-nav` (distinct from page `terminal-bg`)
+- **Navbar:** `bg-terminal-nav` with the Neuland wordmark, uppercase mono links, and hover underline
 - **Panels:** `TerminalPanel` with `// title` header style
 - **GitHub icon:** monochrome (`text-terminal-text`), never the accent green
 - **Theme:** `neuland-theme` localStorage key (shared with neuland website)

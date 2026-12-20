@@ -1,6 +1,13 @@
 import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router'
-import { Loader2, LogIn } from 'lucide-react'
-import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
+import { LogIn } from 'lucide-react'
+import {
+  type CSSProperties,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 import { NeulandPalm } from '#/components/brand/neuland-palm'
 import { AppHeader } from '#/components/layout/app-header'
 import { LegalFooter } from '#/components/layout/legal-footer'
@@ -15,6 +22,7 @@ import {
 } from '#/lib/constants'
 import { useI18n } from '#/lib/i18n/locale-context'
 import type { MessageKey } from '#/lib/i18n/messages'
+import { cn } from '#/lib/utils'
 import { hasActiveSessionFn } from '#/server/get-current-user'
 import { getOidcAuthorizeUrlFn } from '#/server/oidc-login'
 
@@ -133,6 +141,41 @@ function loginErrorKey(error: string): MessageKey {
   return 'login.error.generic'
 }
 
+const LOGIN_CTA_COLS = 48
+const LOGIN_CTA_ROWS = 8
+const LOGIN_CTA_CELLS = Array.from(
+  { length: LOGIN_CTA_COLS * LOGIN_CTA_ROWS },
+  (_, index) => index,
+)
+
+function LoginCtaGrid({ active }: { active: boolean }) {
+  return (
+    <span
+      className="login-cta-grid"
+      style={
+        {
+          '--login-cta-cols': LOGIN_CTA_COLS,
+          '--login-cta-rows': LOGIN_CTA_ROWS,
+        } as CSSProperties
+      }
+      aria-hidden="true"
+    >
+      {LOGIN_CTA_CELLS.map(index => {
+        const col = index % LOGIN_CTA_COLS
+        return (
+          <span
+            key={index}
+            className="login-cta-cell"
+            style={
+              active ? ({ '--login-cta-col': col } as CSSProperties) : undefined
+            }
+          />
+        )
+      })}
+    </span>
+  )
+}
+
 function LoginAuthBody({
   error,
   isWorking = false,
@@ -170,29 +213,31 @@ function LoginAuthBody({
         </div>
       ) : null}
 
-      {isWorking ? (
-        <div
-          className="flex flex-col items-center gap-3 py-2"
-          role="status"
-          aria-live="polite"
-        >
-          <Loader2 className="h-6 w-6 animate-spin text-terminal-green" />
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-terminal-text/55">
-            {t('login.waiting')}
-          </p>
-        </div>
-      ) : (
-        <Button
-          variant="outline"
-          className="w-full"
-          size="lg"
-          type="button"
-          onClick={onStart}
+      <Button
+        variant="outline"
+        className={cn(
+          'login-cta relative w-full overflow-hidden',
+          isWorking
+            ? 'login-cta--working pointer-events-none disabled:opacity-100'
+            : 'login-cta--ready',
+        )}
+        size="lg"
+        type="button"
+        disabled={isWorking}
+        aria-busy={isWorking}
+        onClick={onStart}
+      >
+        <LoginCtaGrid active={isWorking} />
+        <span
+          className={cn(
+            'relative z-10 inline-flex items-center gap-2',
+            isWorking && 'text-terminal-onAccent',
+          )}
         >
           <LogIn />
-          {t('login.cta')}
-        </Button>
-      )}
+          {isWorking ? t('login.waiting') : t('login.cta')}
+        </span>
+      </Button>
     </div>
   )
 }

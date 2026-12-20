@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { LogOut, Menu } from 'lucide-react'
-import { NeulandPalm } from '#/components/brand/neuland-palm'
+import { NeulandLogo } from '#/components/brand/neuland-logo'
 import { LanguageToggle } from '#/components/layout/language-toggle'
 import { ThemeToggle } from '#/components/layout/theme-toggle'
 import { Button } from '#/components/ui/button'
@@ -15,6 +15,7 @@ import {
 } from '#/components/ui/sheet'
 import { KONTEN_SEARCH_DEFAULTS, ROUTES } from '#/lib/constants'
 import { useI18n } from '#/lib/i18n/locale-context'
+import { cn } from '#/lib/utils'
 
 type AppHeaderProps = {
   isSignedIn?: boolean
@@ -37,20 +38,15 @@ export function AppHeader({
   const { t } = useI18n()
   const logo = (
     <>
-      <NeulandPalm className="h-9 w-auto text-terminal-text" />
-      <div className="leading-tight">
-        <span className="block font-mono text-sm font-semibold tracking-wide text-terminal-text">
-          Neuland
-        </span>
-        <span className="block font-mono text-[10px] uppercase tracking-[0.25em] text-terminal-text/50">
-          Connect
-        </span>
-      </div>
+      <NeulandLogo className="h-8 w-auto text-terminal-text sm:h-9" />
+      <span className="hidden font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-terminal-text/50 sm:inline">
+        Connect
+      </span>
     </>
   )
 
   return (
-    <header className="sticky top-0 z-50 w-full min-w-0 border-b border-terminal-window-border bg-terminal-nav/90 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 w-full min-w-0 border-b border-terminal-window-border bg-terminal-nav">
       <div className="page-gutter mx-auto flex h-16 w-full min-w-0 max-w-6xl items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-6 sm:gap-8">
           {showDashboardLink ? (
@@ -68,7 +64,7 @@ export function AppHeader({
           {isSignedIn ? (
             <nav
               aria-label={t('nav.main')}
-              className="hidden items-center gap-2 md:flex"
+              className="hidden items-center gap-6 md:flex"
             >
               {showDashboardLink ? (
                 <>
@@ -118,7 +114,7 @@ export function AppHeader({
                 <Button
                   variant="outline"
                   size="icon-sm"
-                  className="md:hidden"
+                  className="header-icon-btn md:hidden"
                   aria-label={t('nav.openMenu')}
                 >
                   <Menu />
@@ -195,17 +191,22 @@ function HeaderNavLink({
       to={to}
       search={search}
       activeOptions={navActiveOptions}
-      className="px-2 py-1 text-sm font-medium tracking-tight transition-colors"
+      className="group relative px-0.5 py-1 font-mono text-sm font-normal uppercase tracking-wide no-underline transition-colors"
       inactiveProps={{
-        className:
-          'text-terminal-text/55 no-underline hover:text-terminal-text',
+        className: 'text-terminal-text hover:text-terminal-ink',
       }}
       activeProps={{
-        className:
-          'text-terminal-text underline decoration-terminal-green/60 decoration-2 underline-offset-8',
+        className: 'text-terminal-ink',
       }}
     >
       {children}
+      <span
+        aria-hidden
+        className={cn(
+          'absolute -bottom-1 left-0 h-0.5 w-full origin-left bg-terminal-ink transition-transform duration-300',
+          'scale-x-0 group-hover:scale-x-100 group-data-[status=active]:scale-x-100',
+        )}
+      />
     </Link>
   )
 }
@@ -225,13 +226,13 @@ function MobileNavLink({
         to={to}
         search={search}
         activeOptions={navActiveOptions}
-        className="flex items-center px-3 py-3 text-sm font-medium tracking-tight no-underline transition-colors"
+        className="flex items-center px-3 py-3 font-mono text-sm font-bold uppercase tracking-wide no-underline transition-colors"
         inactiveProps={{
           className:
-            'text-terminal-text/70 hover:bg-terminal-card hover:text-terminal-text',
+            'text-terminal-text/80 hover:bg-terminal-card hover:text-terminal-ink',
         }}
         activeProps={{
-          className: 'bg-terminal-card text-terminal-text',
+          className: 'bg-terminal-card text-terminal-ink',
         }}
       >
         {children}
