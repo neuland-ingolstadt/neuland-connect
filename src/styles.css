@@ -92,8 +92,8 @@
   --terminal-highlight: #23ff88;
   --terminal-lightGreen: #23ff88;
   --terminal-mutedGreen: #0a4f2b;
-  --terminal-window: #000000;
-  --terminal-window-border: rgba(255, 255, 255, 0.28);
+  --terminal-window: #030303;
+  --terminal-window-border: rgba(35, 255, 136, 0.14);
   --terminal-window-title: rgba(255, 255, 255, 0.08);
   --terminal-card: rgba(35, 255, 136, 0.04);
   --terminal-nav: #000000;
@@ -105,10 +105,19 @@
   --terminal-outline-hover-bg: #23ff88;
   --terminal-outline-hover-fg: #000000;
   --brand-glow: 0 0 18px 3px rgba(0, 255, 117, 0.5);
+  --panel-glow: 0 0 26px rgba(35, 255, 136, 0.14);
+  --panel-inner-glow: linear-gradient(
+    135deg,
+    rgba(35, 255, 136, 0.07),
+    transparent 42%,
+    rgba(35, 255, 136, 0.03)
+  );
 
   --ambient-background: #000000;
-  --ambient-grid-line: rgba(255, 255, 255, 0.045);
-  --ambient-glow: rgba(35, 255, 136, 0.08);
+  --ambient-grid-line: rgba(255, 255, 255, 0.03);
+  --ambient-glow: rgba(35, 255, 136, 0.14);
+  --backdrop-glow-a: rgba(35, 255, 136, 0.16);
+  --backdrop-glow-b: rgba(35, 255, 136, 0.1);
 
   --honor-badge-text: #fef3c7;
   --honor-badge-border: rgba(251, 191, 36, 0.5);
@@ -174,10 +183,19 @@
     --terminal-outline-hover-bg: #000000;
     --terminal-outline-hover-fg: #ffffff;
     --brand-glow: 0 0 0 0 transparent;
+    --panel-glow: 0 0 18px rgba(35, 255, 136, 0.16);
+    --panel-inner-glow: linear-gradient(
+      135deg,
+      rgba(35, 255, 136, 0.1),
+      transparent 46%,
+      rgba(35, 255, 136, 0.04)
+    );
 
     --ambient-background: #f5f8f5;
     --ambient-grid-line: rgba(13, 50, 36, 0.045);
-    --ambient-glow: rgba(35, 255, 136, 0.12);
+    --ambient-glow: rgba(35, 255, 136, 0.18);
+    --backdrop-glow-a: rgba(35, 255, 136, 0.28);
+    --backdrop-glow-b: rgba(35, 255, 136, 0.16);
 
     --honor-badge-text: #78350f;
     --honor-badge-border: rgba(180, 83, 9, 0.55);
@@ -239,10 +257,19 @@
   --terminal-outline-hover-bg: #000000;
   --terminal-outline-hover-fg: #ffffff;
   --brand-glow: 0 0 0 0 transparent;
+  --panel-glow: 0 0 18px rgba(35, 255, 136, 0.16);
+  --panel-inner-glow: linear-gradient(
+    135deg,
+    rgba(35, 255, 136, 0.1),
+    transparent 46%,
+    rgba(35, 255, 136, 0.04)
+  );
 
   --ambient-background: #f5f8f5;
   --ambient-grid-line: rgba(13, 50, 36, 0.045);
-  --ambient-glow: rgba(35, 255, 136, 0.12);
+  --ambient-glow: rgba(35, 255, 136, 0.18);
+  --backdrop-glow-a: rgba(35, 255, 136, 0.28);
+  --backdrop-glow-b: rgba(35, 255, 136, 0.16);
 
   --honor-badge-text: #78350f;
   --honor-badge-border: rgba(180, 83, 9, 0.55);
@@ -348,9 +375,14 @@ a.header-icon-btn {
 
 button.header-icon-btn:hover,
 a.header-icon-btn:hover {
-  border-color: var(--terminal-window-border);
+  border-color: color-mix(
+    in oklab,
+    var(--terminal-cyan) 35%,
+    var(--terminal-window-border)
+  );
   background: var(--terminal-card);
   color: var(--terminal-ink);
+  box-shadow: 0 0 14px rgba(35, 255, 136, 0.18);
 }
 
 .page-lead {
@@ -384,11 +416,51 @@ a.header-icon-btn:hover {
 }
 
 .neuland-glow {
-  background: radial-gradient(
-    ellipse 70% 40% at 50% -10%,
-    var(--ambient-glow),
-    transparent 65%
+  background:
+    radial-gradient(
+      ellipse 60% 70% at 100% 0%,
+      var(--backdrop-glow-a),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 45% at 0% 0%,
+      var(--backdrop-glow-b),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 70% 40% at 50% -10%,
+      var(--ambient-glow),
+      transparent 65%
+    );
+}
+
+.terminal-panel {
+  box-shadow:
+    inset 0 1px 0 rgba(35, 255, 136, 0.08),
+    0 0 24px rgba(35, 255, 136, 0.05);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.terminal-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--panel-inner-glow);
+}
+
+.terminal-panel:hover {
+  border-color: color-mix(
+    in oklab,
+    var(--terminal-cyan) 28%,
+    var(--terminal-window-border)
   );
+  box-shadow:
+    inset 0 1px 0 rgba(35, 255, 136, 0.08),
+    var(--panel-glow);
 }
 
 .neuland-honor-badge {

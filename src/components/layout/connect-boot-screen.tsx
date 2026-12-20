@@ -28,7 +28,7 @@ export function ConnectBootScreen({
         aria-busy={!error}
         aria-live="polite"
       >
-        <div className="relative w-full max-w-md overflow-hidden border border-terminal-window-border bg-terminal-window">
+        <div className="terminal-panel relative w-full max-w-md overflow-hidden border border-terminal-window-border bg-terminal-window">
           <span className="connect-boot-corner connect-boot-corner--tl" />
           <span className="connect-boot-corner connect-boot-corner--tr" />
           <span className="connect-boot-corner connect-boot-corner--bl" />
