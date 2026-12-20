@@ -56,14 +56,14 @@ function ResourceHubCard({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'group/card flex h-full items-center gap-3 border border-terminal-window-border bg-terminal-card p-4 no-underline transition-[border-color,background-color,color]',
-        'hover:border-terminal-green/50 hover:bg-terminal-window',
+        'group/card flex h-full items-center gap-3 border border-transparent bg-terminal-text/[0.035] p-4 no-underline transition-[border-color,background-color,color]',
+        'hover:border-[var(--panel-hover-border)] hover:bg-terminal-card',
       )}
     >
       <div
         className={cn(
-          'flex size-10 shrink-0 items-center justify-center border border-terminal-window-border bg-terminal-bg transition-colors',
-          'group-hover/card:border-terminal-green/40 group-hover/card:bg-terminal-card',
+          'flex size-10 shrink-0 items-center justify-center bg-terminal-bg/50 transition-colors',
+          'group-hover/card:bg-terminal-card',
         )}
       >
         <Icon
