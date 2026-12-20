@@ -231,15 +231,27 @@ function DashboardPage({
 
         {user ? <KontenSetupBanner user={user} /> : null}
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-          <div className="min-w-0 lg:col-span-2">
-            {events ? (
-              <EventsPanel events={events.events} error={events.error} />
-            ) : (
-              <EventsPanelSkeleton />
-            )}
+        <div className="flex flex-col gap-5 lg:grid lg:grid-cols-3 lg:items-start">
+          <div className="contents lg:col-span-2 lg:flex lg:min-w-0 lg:flex-col lg:gap-5">
+            <div className="order-1 min-w-0 lg:order-none">
+              {events ? (
+                <EventsPanel events={events.events} error={events.error} />
+              ) : (
+                <EventsPanelSkeleton />
+              )}
+            </div>
+            <div className="order-3 min-w-0 lg:order-none">
+              {blogPosts ? (
+                <BlogPostsPanel
+                  posts={blogPosts.posts}
+                  error={blogPosts.error}
+                />
+              ) : (
+                <BlogPostsPanelSkeleton />
+              )}
+            </div>
           </div>
-          <div className="min-w-0 space-y-5">
+          <div className="order-2 min-w-0 space-y-5 lg:order-none">
             {user ? (
               <>
                 <DashboardProfilePanel
@@ -259,14 +271,6 @@ function DashboardPage({
               </>
             )}
           </div>
-        </div>
-
-        <div className="mt-5 min-w-0">
-          {blogPosts ? (
-            <BlogPostsPanel posts={blogPosts.posts} error={blogPosts.error} />
-          ) : (
-            <BlogPostsPanelSkeleton />
-          )}
         </div>
       </PageMain>
 
